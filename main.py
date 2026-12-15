@@ -2,7 +2,6 @@ import cv2 as cv
 import time
 import numpy as np
 import mediapipe as mp
-
 # lógica:
 # 1. Captura o frame
 # 2. Manda pro landmarker 
@@ -38,7 +37,6 @@ with FaceLandmaker.create_from_options(options_facelandmaker) as landmarker: # c
     mp_image = mp.Image(image_format=mp.ImageFormat.SRGB, data=rgb_invert_frame) # formato para um pacote que o mediapipe entenda a imagem
 
     result = landmarker.detect_for_video(image=mp_image, timestamp_ms=timestamp_ms)
-
     cv.imshow("window title", invert_frame) # mostra o frame em uma janela
 
     if cv.waitKey(25) & 0xFF == ord('q'):
