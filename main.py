@@ -6,16 +6,6 @@ from mediapipe.tasks.python.core.base_options import BaseOptions
 from mediapipe.tasks.python.vision.face_landmarker import FaceLandmarker, FaceLandmarkerOptions
 from mediapipe.tasks.python.vision.core.vision_task_running_mode import VisionTaskRunningMode as RunningMode
 
-# lógica:
-# 1. Captura o frame
-# 2. Manda pro landmarker 
-# 3. detecta posição dos olhos
-# 4. faz o mapeamento
-# 5. relativa a posição da cabeça
-# 6. planejar piscadas
-
-LEFT_EYE_X = [468, 33, 133]
-
 # default config
 
 
@@ -44,7 +34,13 @@ def main():
       result = landmarker.detect_for_video(image=mp_image, timestamp_ms=timestamp_ms)
       for marks in result.face_landmarks:
         x, y = gazeRatio(marks).values()
-        cv.circle(invert_frame, (int(x * width), int(y * height)), 4, (0,0,255))
+        nose_x = marks[1].x
+        nose_y = marks[1].y
+        adjusted_gaze_x = x + (nose_x - 0.5)
+        adjusted_gaze_y = y + (nose_y - 0.5)
+        cv.circle(invert_frame, (int(adjusted_gaze_x * width), int(adjusted_gaze_y * height)), 4, (0,0,255))
+        print(adjusted_gaze_x)
+        
         
       cv.imshow("window title", invert_frame) # mostra o frame em uma janela
 
